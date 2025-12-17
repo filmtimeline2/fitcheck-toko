@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan - FitCheck</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='50' fill='white'>FC</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="page-header">
+        <h1>CUSTOMER SUPPORT</h1>
+        <p>Kami siap membantu menjawab pertanyaan Anda seputar produk dan layanan.</p>
+    </div>
+
+    <div class="container contact-wrapper">
+        
+        <div class="contact-sidebar">
+            <h3 class="section-label">KONTAK KAMI</h3>
+            
+            <div class="contact-card">
+                <span class="material-symbols-outlined icon">mail</span>
+                <div class="contact-text">
+                    <h4>EMAIL</h4>
+                    <p>hello@fitcheck.com</p>
+                    <small>Respon dalam 24 jam</small>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="material-symbols-outlined icon">call</span>
+                <div class="contact-text">
+                    <h4>TELEPON</h4>
+                    <p>+62 812-3456-7890</p>
+                    <small>Senin - Jumat, 09:00 - 17:00</small>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="material-symbols-outlined icon">storefront</span>
+                <div class="contact-text">
+                    <h4>STORE</h4>
+                    <p>Senayan City, Lt. 2</p>
+                    <small>Jakarta Selatan</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-area">
+            <h3 class="section-label">KIRIM PESAN</h3>
+            <form onsubmit="handleContactSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>NAMA LENGKAP <span style="color:red">*</span></label>
+                        <input type="text" class="uniqlo-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ALAMAT EMAIL <span style="color:red">*</span></label>
+                        <input type="email" class="uniqlo-input" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>TOPIK</label>
+                    <div class="select-wrapper">
+                        <select class="uniqlo-input">
+                            <option>Pertanyaan Produk</option>
+                            <option>Status Pesanan</option>
+                            <option>Pengembalian & Penukaran</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>PESAN ANDA <span style="color:red">*</span></label>
+                    <textarea rows="6" class="uniqlo-input" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; border-radius: 0; padding: 15px; text-transform:uppercase; letter-spacing:1px;">Kirim Pesan</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="faq-section">
+        <div class="container">
+            <h3 class="section-label" style="text-align: center; margin-bottom: 40px;">PERTANYAAN UMUM (FAQ)</h3>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <span class="material-symbols-outlined faq-icon">local_shipping</span>
+                    <h4>PENGIRIMAN</h4>
+                    <p>Estimasi pengiriman 2-5 hari kerja untuk wilayah Jabodetabek dan 3-7 hari untuk luar pulau.</p>
+                </div>
+                <div class="faq-item">
+                    <span class="material-symbols-outlined faq-icon">cached</span>
+                    <h4>PENGEMBALIAN</h4>
+                    <p>Pengembalian dapat dilakukan dalam waktu 30 hari setelah pembelian dengan menyertakan struk.</p>
+                </div>
+                <div class="faq-item">
+                    <span class="material-symbols-outlined faq-icon">straighten</span>
+                    <h4>PANDUAN UKURAN</h4>
+                    <p>Kami menggunakan standar ukuran Asia. Silakan cek tabel ukuran di setiap halaman produk.</p>
+                </div>
+                <div class="faq-item">
+                    <span class="material-symbols-outlined faq-icon">payments</span>
+                    <h4>PEMBAYARAN</h4>
+                    <p>Kami menerima pembayaran via Transfer Bank, Kartu Kredit, QRIS, dan PayLater.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="toast"></div>
+    <div id="footer-placeholder"></div>
+    <script src="script.js"></script>
+</body>
+</html>

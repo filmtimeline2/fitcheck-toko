@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog - FitCheck</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='50' fill='white'>FC</text></svg>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container shop-layout">
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3>Cari</h3>
+                <input type="text" id="searchInput" placeholder="Nama produk..." style="padding:10px; border:1px solid #ddd; border-radius:4px;">
+            </div>
+
+            <div class="filter-group">
+                <h3>Kategori</h3>
+                <label class="filter-label"><input type="radio" name="category" value="all" checked onchange="filterProducts()"> Semua</label>
+                <label class="filter-label"><input type="radio" name="category" value="atasan" onchange="filterProducts()"> Atasan</label>
+                <label class="filter-label"><input type="radio" name="category" value="bawahan" onchange="filterProducts()"> Bawahan</label>
+                <label class="filter-label"><input type="radio" name="category" value="outer" onchange="filterProducts()"> Outerwear</label>
+                <label class="filter-label"><input type="radio" name="category" value="bundle" onchange="filterProducts()"> Bundles</label>
+            </div>
+        </aside>
+
+        <main class="shop-main">
+            <div class="shop-header">
+                <span style="font-weight:600;">Menampilkan Produk</span>
+                <select id="sortFilter" class="sort-select">
+                    <option value="default">Urutkan: Rekomendasi</option>
+                    <option value="low-high">Harga: Rendah - Tinggi</option>
+                    <option value="high-low">Harga: Tinggi - Rendah</option>
+                </select>
+            </div>
+            <div class="grid" id="product-grid"></div>
+        </main>
+    </div>
+
+    <div id="productModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-img"><img id="m-img" src="" alt=""></div>
+            <div class="modal-details">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <span id="m-cat" style="color:#888;"></span>
+                <h2 id="m-name"></h2>
+                <div id="m-price" class="modal-price"></div>
+                <p id="m-desc"></p>
+                <div class="size-options">
+                    <div class="size-btn" onclick="selectSize(this)">S</div>
+                    <div class="size-btn active" onclick="selectSize(this)">M</div>
+                    <div class="size-btn" onclick="selectSize(this)">L</div>
+                </div>
+                <button id="m-add-btn" class="btn btn-primary" style="width:100%;">+ Keranjang</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="footer-placeholder"></div>
+    <script src="script.js"></script>
+</body>
+</html>

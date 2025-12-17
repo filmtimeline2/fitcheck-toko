@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - FitCheck</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='black'/><text x='50%' y='50%' dominant-baseline='central' text-anchor='middle' font-family='Arial, sans-serif' font-weight='bold' font-size='50' fill='white'>FC</text></svg>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container" style="margin-top: 40px; margin-bottom: 60px; min-height: 60vh;">
+        
+        <h2 class="section-title" style="text-align:left; margin-bottom: 20px;">Keranjang Belanja</h2>
+        
+        <div id="cart-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Produk</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items-body"></tbody>
+            </table>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
+                <div style="width: 350px; background: #fff; padding: 25px; border: 1px solid #eee;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:#555;">
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">Rp 0</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-weight:bold; font-size:1.3rem; color:var(--text-main);">
+                        <span>Total:</span>
+                        <span id="cart-total">Rp 0</span>
+                    </div>
+                    <button onclick="openCheckoutModal()" class="btn btn-primary" style="width:100%; padding: 15px;">Lanjut ke Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-cart-msg" style="display:none; text-align:center; padding: 50px; background: #f9f9f9; margin-bottom: 30px;">
+            <span class="material-symbols-outlined" style="font-size: 48px; color: #ccc;">shopping_bag</span>
+            <p style="margin-top: 10px; color: #666;">Keranjang Anda kosong.</p>
+            <a href="products.html" class="btn btn-outline" style="margin-top: 15px;">Mulai Belanja</a>
+        </div>
+
+        <div style="margin-top: 60px; border-top: 1px solid #eee; padding-top: 40px;">
+            <h2 class="section-title" style="text-align:left; font-size: 1.5rem;">Status Pesanan</h2>
+            <p style="color:#777; margin-bottom: 20px;">Lacak pesanan yang sedang diproses.</p>
+            
+            <div id="orders-list">
+                <p style="color: #999; font-style: italic;">Belum ada pesanan aktif.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="checkoutModal" class="modal" onclick="closeCheckoutModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()" style="height: auto; max-height: 90vh; width: 500px; display: block; overflow-y: auto;">
+            <div style="padding: 30px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                    <h3 style="margin:0;">Informasi Pengiriman</h3>
+                    <span class="close-modal" onclick="closeCheckoutModal()" style="font-size: 24px;">&times;</span>
+                </div>
+                
+                <form onsubmit="processPayment(event)">
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size:0.9rem; font-weight:600;">Nama Penerima</label>
+                        <input type="text" id="co-name" required class="modern-input" placeholder="Nama Lengkap">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size:0.9rem; font-weight:600;">Nomor WhatsApp</label>
+                        <input type="tel" id="co-phone" required class="modern-input" placeholder="0812...">
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="font-size:0.9rem; font-weight:600;">Alamat Lengkap</label>
+                        <textarea id="co-address" required class="modern-input" rows="3" placeholder="Jalan, No Rumah, Kecamatan..."></textarea>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="font-size:0.9rem; font-weight:600;">Metode Pembayaran</label>
+                        <select id="co-payment" class="modern-input">
+                            <option value="BCA">Transfer Bank BCA</option>
+                            <option value="Mandiri">Transfer Bank Mandiri</option>
+                            <option value="QRIS">QRIS (GoPay/OVO/Dana)</option>
+                            <option value="COD">COD (Bayar di Tempat)</option>
+                        </select>
+                    </div>
+                    
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 4px; margin-bottom: 20px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                            <span>Total Bayar:</span>
+                            <span id="co-total-display">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Bayar Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="footer-placeholder"></div>
+    <script src="script.js"></script>
+</body>
+</html>
