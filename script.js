@@ -28,29 +28,29 @@ const reviews = [
 /* --- DATA TIM WEBSITE --- */
 const teamMembers = [
     { 
-        name: "Endan Suhendar", 
-        nim: "20224350142", 
+        name: "Syafina Nur Apriyani", 
+        nim: "202243501385", 
+        img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=60" 
+    },
+    { 
+        name: "Rahma Naedilya Syifa", 
+        nim: "202243501297", 
+        img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&auto=format&fit=crop&q=60" 
+    },
+    { 
+        name: "Dwi Prasetyo", 
+        nim: "202043502414", 
         img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=60" 
     },
     { 
-        name: "Hezkiel Tri Moza", 
-        nim: "202243501356", 
-        img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=60" 
+        name: "Nova Oktavianti", 
+        nim: "202243501338", 
+        img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=60" 
     },
     { 
-        name: "Ali Firdaus", 
-        nim: "202243501363", 
-        img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=60" 
-    },
-    { 
-        name: "Michael Andreas", 
-        nim: "202243501379", 
-        img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=60" 
-    },
-    { 
-        name: "Yaumil Gattan", 
-        nim: "202243501386", 
-        img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&auto=format&fit=crop&q=60" 
+        name: "Puti Naula Agustin", 
+        nim: "202243501370", 
+        img: "https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&auto=format&fit=crop&q=60" 
     }
 ];
 
@@ -539,4 +539,5 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('searchInput').addEventListener('keyup', filterProducts);
         document.getElementById('sortFilter').addEventListener('change', filterProducts);
     }
+
 });
